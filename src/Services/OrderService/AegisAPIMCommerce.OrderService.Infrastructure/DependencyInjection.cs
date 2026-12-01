@@ -21,7 +21,18 @@ public static class DependencyInjection
             options.UseSqlServer(connectionString));
 
         services.AddScoped<IOrderRepository, EfCoreOrderRepository>();
-        services.AddScoped<IProductCatalogClient, StubProductCatalogClient>();
+
+        var productServiceUrl = configuration["ServiceUrls:ProductService"]
+            ?? throw new InvalidOperationException("Configuration 'ServiceUrls:ProductService' is not configured.");
+
+        var timeoutSeconds = configuration.GetValue<int?>("ServiceUrls:ProductServiceTimeoutSeconds") ?? 5;
+
+        services.AddHttpClient<IProductCatalogClient, HttpProductCatalogClient>(client =>
+        {
+            client.BaseAddress = new Uri(productServiceUrl.TrimEnd('/') + "/");
+            client.Timeout = TimeSpan.FromSeconds(timeoutSeconds);
+            client.DefaultRequestHeaders.Add("Accept", "application/json");
+        });
 
         return services;
     }
