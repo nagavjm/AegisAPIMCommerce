@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json.Serialization;
+using AegisAPIMCommerce.ProductService.API.Health;
 using AegisAPIMCommerce.ProductService.API.Middleware;
 using AegisAPIMCommerce.ProductService.Application;
 using AegisAPIMCommerce.ProductService.Infrastructure;
@@ -14,7 +15,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(context.Configuration)
         .Enrich.FromLogContext()
-        .WriteTo.Console());
+        .WriteTo.Console(outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] [{CorrelationId}] {Message:lj}{NewLine}{Exception}"));
+
+builder.Services.AddResponseCompression(options => options.EnableForHttps = true);
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -84,13 +87,16 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-builder.Services.AddHealthChecks();
+builder.Services.AddHealthChecks()
+    .AddCheck<ProductDbHealthCheck>("product-db");
 builder.Services.AddProductApplication();
 builder.Services.AddProductInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
+app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseResponseCompression();
 app.UseSerilogRequestLogging();
 
 if (app.Environment.IsDevelopment())
