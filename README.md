@@ -39,3 +39,5 @@ AegisAPIMCommerce/
 - [x] Phase 2: Basic Solution Infrastructure and Project Structure
 - [x] Phase 3: Initial GitHub Commit and Push
 - [x] Phase 4: Product Service Implementation
+- [x] Phase 5: Order Service Implementation
+- [x] Phase 6: SQL Server Database Integration

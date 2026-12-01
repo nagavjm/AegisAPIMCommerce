@@ -31,7 +31,7 @@ builder.Services.AddSwaggerGen(options =>
 
 builder.Services.AddHealthChecks();
 builder.Services.AddProductApplication();
-builder.Services.AddProductInfrastructure();
+builder.Services.AddProductInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
