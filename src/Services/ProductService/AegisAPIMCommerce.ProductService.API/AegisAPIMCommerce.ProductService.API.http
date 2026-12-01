@@ -1,0 +1,6 @@
+@AegisAPIMCommerce.ProductService.API_HostAddress = http://localhost:5126
+
+GET {{AegisAPIMCommerce.ProductService.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
