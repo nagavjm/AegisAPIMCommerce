@@ -1,0 +1,101 @@
+<!--
+  AegisAPIMCommerce - Shared Azure APIM Policy
+  Apply at the Product level ("AegisAPIMCommerce Web") or All APIs level.
+  Named Values required in APIM:
+    - JwtIssuer:        e.g. https://login.microsoftonline.com/<tenant-id>/v2.0
+    - JwtAudience:      e.g. api://aegis-apim-commerce
+    - OpenIdConfigUrl:  e.g. https://login.microsoftonline.com/<tenant-id>/v2.0/.well-known/openid-configuration
+    - AllowedCorsOrigin: http://localhost:4200
+-->
+<policies>
+    <inbound>
+        <base />
+
+        <!-- 1. CORS Policy for Angular 20 UI -->
+        <cors allow-credentials="true">
+            <allowed-origins>
+                <origin>{{AllowedCorsOrigin}}</origin>
+            </allowed-origins>
+            <allowed-methods preflight-result-max-age="300">
+                <method>GET</method>
+                <method>POST</method>
+                <method>PUT</method>
+                <method>DELETE</method>
+                <method>OPTIONS</method>
+            </allowed-methods>
+            <allowed-headers>
+                <header>Authorization</header>
+                <header>Content-Type</header>
+                <header>Ocp-Apim-Subscription-Key</header>
+                <header>X-Correlation-Id</header>
+            </allowed-headers>
+            <expose-headers>
+                <header>X-Correlation-Id</header>
+            </expose-headers>
+        </cors>
+
+        <!-- 2. Rate Limiting (60 requests per 60 seconds per Subscription or Client IP) -->
+        <rate-limit-by-key calls="60"
+                           renewal-period="60"
+                           counter-key="@(context.Subscription?.Id ?? context.Request.IpAddress)"
+                           remaining-calls-header-name="X-RateLimit-Remaining"
+                           retry-after-header-name="Retry-After" />
+
+        <!-- 3. JWT Validation at Gateway -->
+        <validate-jwt header-name="Authorization"
+                      failed-validation-httpcode="401"
+                      failed-validation-error-message="Unauthorized: Missing or invalid JWT token."
+                      require-expiration-time="true"
+                      require-scheme="Bearer"
+                      output-token-variable-name="jwt">
+            <openid-config url="{{OpenIdConfigUrl}}" />
+            <audiences>
+                <audience>{{JwtAudience}}</audience>
+            </audiences>
+            <issuers>
+                <issuer>{{JwtIssuer}}</issuer>
+            </issuers>
+        </validate-jwt>
+
+        <!-- 4. Request Transformation: Correlation ID & Gateway Metadata -->
+        <set-variable name="correlationId"
+                      value="@(context.Request.Headers.GetValueOrDefault("X-Correlation-Id", Guid.NewGuid().ToString()))" />
+
+        <set-header name="X-Correlation-Id" exists-action="override">
+            <value>@((string)context.Variables["correlationId"])</value>
+        </set-header>
+        <set-header name="X-Gateway-Source" exists-action="override">
+            <value>Azure-APIM</value>
+        </set-header>
+        <set-header name="X-Authenticated-User" exists-action="override">
+            <value>@(((Jwt)context.Variables["jwt"])?.Subject ?? "unknown")</value>
+        </set-header>
+    </inbound>
+
+    <backend>
+        <base />
+    </backend>
+
+    <outbound>
+        <base />
+
+        <!-- 5. Response Transformation: Remove internal headers & attach correlation ID -->
+        <set-header name="X-Powered-By" exists-action="delete" />
+        <set-header name="Server" exists-action="delete" />
+        <set-header name="X-AspNet-Version" exists-action="delete" />
+
+        <set-header name="X-Correlation-Id" exists-action="override">
+            <value>@((string)context.Variables["correlationId"])</value>
+        </set-header>
+        <set-header name="X-Gateway" exists-action="override">
+            <value>Aegis-APIM</value>
+        </set-header>
+    </outbound>
+
+    <on-error>
+        <base />
+        <set-header name="X-Correlation-Id" exists-action="override">
+            <value>@(context.Variables.ContainsKey("correlationId") ? (string)context.Variables["correlationId"] : context.RequestId.ToString())</value>
+        </set-header>
+    </on-error>
+</policies>

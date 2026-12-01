@@ -1,11 +1,13 @@
 using AegisAPIMCommerce.OrderService.Application.DTOs;
 using AegisAPIMCommerce.OrderService.Application.Services;
 using FluentValidation;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AegisAPIMCommerce.OrderService.API.Controllers;
 
 [ApiController]
+[Authorize(Roles = "Admin,Customer")]
 [Route("api/v1/orders")]
 [Produces("application/json")]
 public sealed class OrdersController : ControllerBase
@@ -79,6 +81,7 @@ public sealed class OrdersController : ControllerBase
     }
 
     [HttpPut("{id:guid}/status")]
+    [Authorize(Roles = "Admin")]
     [ProducesResponseType(typeof(OrderDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]

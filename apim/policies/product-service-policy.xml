@@ -1,0 +1,22 @@
+<!--
+  Product Service API-level Policy
+  Inherits CORS, Rate Limiting, JWT Validation, and Correlation ID from Product/Global policy.
+  Adds API-specific backend routing prefix if needed.
+-->
+<policies>
+    <inbound>
+        <base />
+        <set-header name="X-Target-Service" exists-action="override">
+            <value>ProductService</value>
+        </set-header>
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

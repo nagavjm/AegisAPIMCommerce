@@ -27,12 +27,16 @@ public static class DependencyInjection
 
         var timeoutSeconds = configuration.GetValue<int?>("ServiceUrls:ProductServiceTimeoutSeconds") ?? 5;
 
+        services.AddHttpContextAccessor();
+        services.AddTransient<JwtForwardingHandler>();
+
         services.AddHttpClient<IProductCatalogClient, HttpProductCatalogClient>(client =>
         {
             client.BaseAddress = new Uri(productServiceUrl.TrimEnd('/') + "/");
             client.Timeout = TimeSpan.FromSeconds(timeoutSeconds);
             client.DefaultRequestHeaders.Add("Accept", "application/json");
-        });
+        })
+        .AddHttpMessageHandler<JwtForwardingHandler>();
 
         return services;
     }
