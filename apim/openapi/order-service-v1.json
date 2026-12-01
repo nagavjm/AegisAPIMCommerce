@@ -1,0 +1,383 @@
+﻿{
+    "openapi":  "3.0.1",
+    "info":  {
+                 "title":  "AegisAPIMCommerce - Order Service API",
+                 "description":  "Microservice managing customer orders and line items.",
+                 "version":  "v1"
+             },
+    "paths":  {
+                  "/api/v1/orders":  {
+                                         "get":  {
+                                                     "tags":  [
+                                                                  "Orders"
+                                                              ],
+                                                     "responses":  {
+                                                                       "200":  {
+                                                                                   "description":  "OK",
+                                                                                   "content":  {
+                                                                                                   "application/json":  {
+                                                                                                                            "schema":  {
+                                                                                                                                           "type":  "array",
+                                                                                                                                           "items":  {
+                                                                                                                                                         "$ref":  "#/components/schemas/OrderDto"
+                                                                                                                                                     }
+                                                                                                                                       }
+                                                                                                                        }
+                                                                                               }
+                                                                               }
+                                                                   }
+                                                 },
+                                         "post":  {
+                                                      "tags":  [
+                                                                   "Orders"
+                                                               ],
+                                                      "requestBody":  {
+                                                                          "content":  {
+                                                                                          "application/json":  {
+                                                                                                                   "schema":  {
+                                                                                                                                  "$ref":  "#/components/schemas/CreateOrderRequest"
+                                                                                                                              }
+                                                                                                               },
+                                                                                          "text/json":  {
+                                                                                                            "schema":  {
+                                                                                                                           "$ref":  "#/components/schemas/CreateOrderRequest"
+                                                                                                                       }
+                                                                                                        },
+                                                                                          "application/*+json":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "$ref":  "#/components/schemas/CreateOrderRequest"
+                                                                                                                                }
+                                                                                                                 }
+                                                                                      }
+                                                                      },
+                                                      "responses":  {
+                                                                        "201":  {
+                                                                                    "description":  "Created",
+                                                                                    "content":  {
+                                                                                                    "application/json":  {
+                                                                                                                             "schema":  {
+                                                                                                                                            "$ref":  "#/components/schemas/OrderDto"
+                                                                                                                                        }
+                                                                                                                         }
+                                                                                                }
+                                                                                },
+                                                                        "400":  {
+                                                                                    "description":  "Bad Request",
+                                                                                    "content":  {
+                                                                                                    "application/json":  {
+                                                                                                                             "schema":  {
+                                                                                                                                            "$ref":  "#/components/schemas/ValidationProblemDetails"
+                                                                                                                                        }
+                                                                                                                         }
+                                                                                                }
+                                                                                }
+                                                                    }
+                                                  }
+                                     },
+                  "/api/v1/orders/{id}":  {
+                                              "get":  {
+                                                          "tags":  [
+                                                                       "Orders"
+                                                                   ],
+                                                          "parameters":  [
+                                                                             {
+                                                                                 "name":  "id",
+                                                                                 "in":  "path",
+                                                                                 "required":  true,
+                                                                                 "schema":  {
+                                                                                                "type":  "string",
+                                                                                                "format":  "uuid"
+                                                                                            }
+                                                                             }
+                                                                         ],
+                                                          "responses":  {
+                                                                            "200":  {
+                                                                                        "description":  "OK",
+                                                                                        "content":  {
+                                                                                                        "application/json":  {
+                                                                                                                                 "schema":  {
+                                                                                                                                                "$ref":  "#/components/schemas/OrderDto"
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                    }
+                                                                                    },
+                                                                            "404":  {
+                                                                                        "description":  "Not Found",
+                                                                                        "content":  {
+                                                                                                        "application/json":  {
+                                                                                                                                 "schema":  {
+                                                                                                                                                "$ref":  "#/components/schemas/ProblemDetails"
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                    }
+                                                                                    }
+                                                                        }
+                                                      }
+                                          },
+                  "/api/v1/orders/{id}/status":  {
+                                                     "put":  {
+                                                                 "tags":  [
+                                                                              "Orders"
+                                                                          ],
+                                                                 "parameters":  [
+                                                                                    {
+                                                                                        "name":  "id",
+                                                                                        "in":  "path",
+                                                                                        "required":  true,
+                                                                                        "schema":  {
+                                                                                                       "type":  "string",
+                                                                                                       "format":  "uuid"
+                                                                                                   }
+                                                                                    }
+                                                                                ],
+                                                                 "requestBody":  {
+                                                                                     "content":  {
+                                                                                                     "application/json":  {
+                                                                                                                              "schema":  {
+                                                                                                                                             "$ref":  "#/components/schemas/UpdateOrderStatusRequest"
+                                                                                                                                         }
+                                                                                                                          },
+                                                                                                     "text/json":  {
+                                                                                                                       "schema":  {
+                                                                                                                                      "$ref":  "#/components/schemas/UpdateOrderStatusRequest"
+                                                                                                                                  }
+                                                                                                                   },
+                                                                                                     "application/*+json":  {
+                                                                                                                                "schema":  {
+                                                                                                                                               "$ref":  "#/components/schemas/UpdateOrderStatusRequest"
+                                                                                                                                           }
+                                                                                                                            }
+                                                                                                 }
+                                                                                 },
+                                                                 "responses":  {
+                                                                                   "200":  {
+                                                                                               "description":  "OK",
+                                                                                               "content":  {
+                                                                                                               "application/json":  {
+                                                                                                                                        "schema":  {
+                                                                                                                                                       "$ref":  "#/components/schemas/OrderDto"
+                                                                                                                                                   }
+                                                                                                                                    }
+                                                                                                           }
+                                                                                           },
+                                                                                   "400":  {
+                                                                                               "description":  "Bad Request",
+                                                                                               "content":  {
+                                                                                                               "application/json":  {
+                                                                                                                                        "schema":  {
+                                                                                                                                                       "$ref":  "#/components/schemas/ValidationProblemDetails"
+                                                                                                                                                   }
+                                                                                                                                    }
+                                                                                                           }
+                                                                                           },
+                                                                                   "404":  {
+                                                                                               "description":  "Not Found",
+                                                                                               "content":  {
+                                                                                                               "application/json":  {
+                                                                                                                                        "schema":  {
+                                                                                                                                                       "$ref":  "#/components/schemas/ProblemDetails"
+                                                                                                                                                   }
+                                                                                                                                    }
+                                                                                                           }
+                                                                                           }
+                                                                               }
+                                                             }
+                                                 }
+              },
+    "components":  {
+                       "schemas":  {
+                                       "CreateOrderItemRequest":  {
+                                                                      "type":  "object",
+                                                                      "properties":  {
+                                                                                         "productId":  {
+                                                                                                           "type":  "string",
+                                                                                                           "format":  "uuid"
+                                                                                                       },
+                                                                                         "quantity":  {
+                                                                                                          "type":  "integer",
+                                                                                                          "format":  "int32"
+                                                                                                      }
+                                                                                     },
+                                                                      "additionalProperties":  false
+                                                                  },
+                                       "CreateOrderRequest":  {
+                                                                  "type":  "object",
+                                                                  "properties":  {
+                                                                                     "customerName":  {
+                                                                                                          "type":  "string",
+                                                                                                          "nullable":  true
+                                                                                                      },
+                                                                                     "customerEmail":  {
+                                                                                                           "type":  "string",
+                                                                                                           "nullable":  true
+                                                                                                       },
+                                                                                     "items":  {
+                                                                                                   "type":  "array",
+                                                                                                   "items":  {
+                                                                                                                 "$ref":  "#/components/schemas/CreateOrderItemRequest"
+                                                                                                             },
+                                                                                                   "nullable":  true
+                                                                                               }
+                                                                                 },
+                                                                  "additionalProperties":  false
+                                                              },
+                                       "OrderDto":  {
+                                                        "type":  "object",
+                                                        "properties":  {
+                                                                           "id":  {
+                                                                                      "type":  "string",
+                                                                                      "format":  "uuid"
+                                                                                  },
+                                                                           "customerName":  {
+                                                                                                "type":  "string",
+                                                                                                "nullable":  true
+                                                                                            },
+                                                                           "customerEmail":  {
+                                                                                                 "type":  "string",
+                                                                                                 "nullable":  true
+                                                                                             },
+                                                                           "totalAmount":  {
+                                                                                               "type":  "number",
+                                                                                               "format":  "double"
+                                                                                           },
+                                                                           "status":  {
+                                                                                          "$ref":  "#/components/schemas/OrderStatus"
+                                                                                      },
+                                                                           "createdAtUtc":  {
+                                                                                                "type":  "string",
+                                                                                                "format":  "date-time"
+                                                                                            },
+                                                                           "updatedAtUtc":  {
+                                                                                                "type":  "string",
+                                                                                                "format":  "date-time"
+                                                                                            },
+                                                                           "items":  {
+                                                                                         "type":  "array",
+                                                                                         "items":  {
+                                                                                                       "$ref":  "#/components/schemas/OrderItemDto"
+                                                                                                   },
+                                                                                         "nullable":  true
+                                                                                     }
+                                                                       },
+                                                        "additionalProperties":  false
+                                                    },
+                                       "OrderItemDto":  {
+                                                            "type":  "object",
+                                                            "properties":  {
+                                                                               "id":  {
+                                                                                          "type":  "string",
+                                                                                          "format":  "uuid"
+                                                                                      },
+                                                                               "productId":  {
+                                                                                                 "type":  "string",
+                                                                                                 "format":  "uuid"
+                                                                                             },
+                                                                               "productName":  {
+                                                                                                   "type":  "string",
+                                                                                                   "nullable":  true
+                                                                                               },
+                                                                               "unitPrice":  {
+                                                                                                 "type":  "number",
+                                                                                                 "format":  "double"
+                                                                                             },
+                                                                               "quantity":  {
+                                                                                                "type":  "integer",
+                                                                                                "format":  "int32"
+                                                                                            },
+                                                                               "lineTotal":  {
+                                                                                                 "type":  "number",
+                                                                                                 "format":  "double"
+                                                                                             }
+                                                                           },
+                                                            "additionalProperties":  false
+                                                        },
+                                       "OrderStatus":  {
+                                                           "enum":  [
+                                                                        "Pending",
+                                                                        "Confirmed",
+                                                                        "Shipped",
+                                                                        "Delivered",
+                                                                        "Cancelled"
+                                                                    ],
+                                                           "type":  "string"
+                                                       },
+                                       "ProblemDetails":  {
+                                                              "type":  "object",
+                                                              "properties":  {
+                                                                                 "type":  {
+                                                                                              "type":  "string",
+                                                                                              "nullable":  true
+                                                                                          },
+                                                                                 "title":  {
+                                                                                               "type":  "string",
+                                                                                               "nullable":  true
+                                                                                           },
+                                                                                 "status":  {
+                                                                                                "type":  "integer",
+                                                                                                "format":  "int32",
+                                                                                                "nullable":  true
+                                                                                            },
+                                                                                 "detail":  {
+                                                                                                "type":  "string",
+                                                                                                "nullable":  true
+                                                                                            },
+                                                                                 "instance":  {
+                                                                                                  "type":  "string",
+                                                                                                  "nullable":  true
+                                                                                              }
+                                                                             },
+                                                              "additionalProperties":  {
+
+                                                                                       }
+                                                          },
+                                       "UpdateOrderStatusRequest":  {
+                                                                        "type":  "object",
+                                                                        "properties":  {
+                                                                                           "status":  {
+                                                                                                          "$ref":  "#/components/schemas/OrderStatus"
+                                                                                                      }
+                                                                                       },
+                                                                        "additionalProperties":  false
+                                                                    },
+                                       "ValidationProblemDetails":  {
+                                                                        "type":  "object",
+                                                                        "properties":  {
+                                                                                           "type":  {
+                                                                                                        "type":  "string",
+                                                                                                        "nullable":  true
+                                                                                                    },
+                                                                                           "title":  {
+                                                                                                         "type":  "string",
+                                                                                                         "nullable":  true
+                                                                                                     },
+                                                                                           "status":  {
+                                                                                                          "type":  "integer",
+                                                                                                          "format":  "int32",
+                                                                                                          "nullable":  true
+                                                                                                      },
+                                                                                           "detail":  {
+                                                                                                          "type":  "string",
+                                                                                                          "nullable":  true
+                                                                                                      },
+                                                                                           "instance":  {
+                                                                                                            "type":  "string",
+                                                                                                            "nullable":  true
+                                                                                                        },
+                                                                                           "errors":  {
+                                                                                                          "type":  "object",
+                                                                                                          "additionalProperties":  {
+                                                                                                                                       "type":  "array",
+                                                                                                                                       "items":  {
+                                                                                                                                                     "type":  "string"
+                                                                                                                                                 }
+                                                                                                                                   },
+                                                                                                          "nullable":  true
+                                                                                                      }
+                                                                                       },
+                                                                        "additionalProperties":  {
+
+                                                                                                 }
+                                                                    }
+                                   }
+                   }
+}
