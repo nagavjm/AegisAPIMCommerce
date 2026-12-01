@@ -70,6 +70,13 @@ import { LoadingService } from './core/services/loading.service';
           <mat-progress-bar mode="indeterminate"></mat-progress-bar>
         }
 
+        @if (!session.isConfigured()) {
+          <div class="apim-banner">
+            <span>Azure APIM Gateway is not configured for this session.</span>
+            <a routerLink="/dashboard">Configure APIM URL, Subscription Key &amp; JWT</a>
+          </div>
+        }
+
         <main class="page-container">
           <router-outlet></router-outlet>
         </main>
@@ -83,6 +90,8 @@ import { LoadingService } from './core/services/loading.service';
     .app-toolbar { position: sticky; top: 0; z-index: 10; }
     .spacer { flex: 1 1 auto; }
     .gateway-pill { font-size: 12px; padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,0.18); }
+    .apim-banner { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; background: #fff3e0; color: #e65100; border-bottom: 1px solid #ffe0b2; font-size: 13px; flex-wrap: wrap; }
+    .apim-banner a { font-weight: 500; color: #bf360c; }
     .active-link { background: rgba(21, 101, 192, 0.08); color: #1565c0; }
   `]
 })

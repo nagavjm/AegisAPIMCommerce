@@ -23,6 +23,14 @@ export class GatewaySessionService {
     () => !this.apimBaseUrl().includes('YOUR-APIM-NAME') && this.jwtToken().trim().length > 0
   );
 
+  readonly fullProductUrl = computed(
+    () => `${this.apimBaseUrl()}${environment.productApiPath}`
+  );
+
+  readonly fullOrderUrl = computed(
+    () => `${this.apimBaseUrl()}${environment.orderApiPath}`
+  );
+
   updateSettings(apimBaseUrl: string, subscriptionKey: string, jwtToken: string): void {
     const cleanUrl = apimBaseUrl.trim().replace(/\/+$/, '');
     this.apimBaseUrl.set(cleanUrl || environment.apimBaseUrl);

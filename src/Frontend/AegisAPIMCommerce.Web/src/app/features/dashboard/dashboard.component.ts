@@ -96,9 +96,14 @@ import { ProductApiService } from '../../core/services/product-api.service';
             <textarea matInput formControlName="jwtToken" rows="3" placeholder="Paste JWT token (Admin or Customer)"></textarea>
           </mat-form-field>
 
+          <div class="resolved-urls">
+            <div><strong>Product Endpoint:</strong> <code>{{ session.fullProductUrl() }}</code></div>
+            <div><strong>Order Endpoint:</strong> <code>{{ session.fullOrderUrl() }}</code></div>
+          </div>
+
           <div class="form-actions">
             <button mat-flat-button color="primary" type="submit" [disabled]="gatewayForm.invalid">
-              Save & Refresh Metrics
+              Save &amp; Test APIM Connection
             </button>
             <button mat-button type="button" (click)="clearConfig()">Clear Session</button>
           </div>
@@ -111,12 +116,13 @@ import { ProductApiService } from '../../core/services/product-api.service';
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
     .gateway-card { max-width: 760px; }
     .gateway-form { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+    .resolved-urls { font-size: 12px; color: #555; background: #f5f7fa; padding: 10px 12px; border-radius: 6px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px; }
     .form-actions { display: flex; gap: 12px; }
   `]
 })
 export class DashboardComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
-  private readonly session = inject(GatewaySessionService);
+  readonly session = inject(GatewaySessionService);
   private readonly productApi = inject(ProductApiService);
   private readonly orderApi = inject(OrderApiService);
   private readonly snackBar = inject(MatSnackBar);

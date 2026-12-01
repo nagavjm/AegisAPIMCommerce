@@ -1,0 +1,106 @@
+{
+  "info": {
+    "name": "AegisAPIMCommerce - Azure APIM",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "apimBaseUrl", "value": "https://YOUR-APIM-NAME.azure-api.net" },
+    { "key": "subscriptionKey", "value": "YOUR-SUBSCRIPTION-KEY" },
+    { "key": "jwtToken", "value": "YOUR-JWT-TOKEN" },
+    { "key": "productId", "value": "" },
+    { "key": "orderId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Ocp-Apim-Subscription-Key", "value": "{{subscriptionKey}}" },
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": "{{apimBaseUrl}}/products/v1/api/v1/products"
+          }
+        },
+        {
+          "name": "Create Product (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Ocp-Apim-Subscription-Key", "value": "{{subscriptionKey}}" },
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Azure APIM Mug\",\n  \"description\": \"Developer ceramic mug\",\n  \"price\": 19.99,\n  \"status\": \"Active\"\n}"
+            },
+            "url": "{{apimBaseUrl}}/products/v1/api/v1/products"
+          }
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Ocp-Apim-Subscription-Key", "value": "{{subscriptionKey}}" },
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": "{{apimBaseUrl}}/products/v1/api/v1/products/{{productId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Ocp-Apim-Subscription-Key", "value": "{{subscriptionKey}}" },
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "url": "{{apimBaseUrl}}/orders/v1/api/v1/orders"
+          }
+        },
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Ocp-Apim-Subscription-Key", "value": "{{subscriptionKey}}" },
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Nagarajan\",\n  \"customerEmail\": \"naga@example.com\",\n  \"items\": [\n    { \"productId\": \"{{productId}}\", \"quantity\": 2 }\n  ]\n}"
+            },
+            "url": "{{apimBaseUrl}}/orders/v1/api/v1/orders"
+          }
+        },
+        {
+          "name": "Update Order Status (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Ocp-Apim-Subscription-Key", "value": "{{subscriptionKey}}" },
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Confirmed\"\n}"
+            },
+            "url": "{{apimBaseUrl}}/orders/v1/api/v1/orders/{{orderId}}/status"
+          }
+        }
+      ]
+    }
+  ]
+}
